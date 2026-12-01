@@ -1,0 +1,66 @@
+.root {
+  position: relative;
+  z-index: 3;
+  height: clamp(220px, 30vw, 420px);
+  margin-top: -12vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  overflow: hidden;
+  padding: 0.12em 0 0.1em;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62, "wght" 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.band[data-variant="ink"] {
+  top: 48%;
+  background: var(--ink);
+  color: var(--bone);
+  font-size: clamp(54px, 8.6vw, 150px);
+  transform: rotate(-2.2deg);
+  box-shadow: 0 30px 60px -30px rgba(12, 12, 14, 0.5);
+}
+
+.band[data-variant="azul"] {
+  top: 26%;
+  background: var(--azul);
+  color: var(--bone);
+  font-size: clamp(26px, 3.4vw, 58px);
+  transform: rotate(2.6deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.set {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  padding-right: 0.32em;
+}
+
+.star {
+  width: 0.42em;
+  height: 0.42em;
+  color: var(--azul-lux);
+}
+
+.band[data-variant="azul"] .star {
+  color: var(--bone);
+}

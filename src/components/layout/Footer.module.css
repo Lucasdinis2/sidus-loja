@@ -1,0 +1,119 @@
+.footer {
+  padding: 0 var(--inset) var(--inset);
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--ink);
+  background-image: radial-gradient(1px 1px at 12% 22%, rgba(235, 232, 225, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 32% 68%, rgba(235, 232, 225, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 14%, rgba(235, 232, 225, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 74% 44%, rgba(235, 232, 225, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 88% 80%, rgba(235, 232, 225, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 46% 88%, rgba(129, 131, 255, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 6% 76%, rgba(235, 232, 225, 0.5), transparent 60%);
+  color: var(--bone);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 22px var(--gutter) 0;
+}
+
+.claim {
+  max-width: 38ch;
+  color: var(--mute-dark);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.links a {
+  opacity: 0.8;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+.links a:hover {
+  opacity: 1;
+  color: var(--azul-lux);
+}
+
+.word {
+  --py: 50%;
+  display: flex;
+  justify-content: space-between;
+  padding: 3vw var(--gutter) 0;
+  font-size: clamp(90px, 23.2vw, 520px);
+  font-weight: 900;
+  font-variation-settings: "wdth" 125, "wght" 900;
+  line-height: 0.74;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.letterMask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+}
+
+.letter {
+  display: block;
+  background-image: linear-gradient(180deg, rgba(44, 44, 255, 0) 40%, rgba(44, 44, 255, 0.55)), var(--fill);
+  background-size: 520% 160%;
+  background-attachment: scroll;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: grayscale(1) contrast(1.15);
+}
+
+.letterMask:nth-child(1) .letter {
+  background-position: 0% var(--py);
+}
+.letterMask:nth-child(2) .letter {
+  background-position: 25% var(--py);
+}
+.letterMask:nth-child(3) .letter {
+  background-position: 50% var(--py);
+}
+.letterMask:nth-child(4) .letter {
+  background-position: 75% var(--py);
+}
+.letterMask:nth-child(5) .letter {
+  background-position: 100% var(--py);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px calc(var(--gutter) - var(--inset)) 6px;
+  color: var(--mute);
+}
+
+.back {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.back:hover {
+  color: var(--azul);
+}
+
+@media (max-width: 640px) {
+  .top {
+    flex-direction: column;
+  }
+  .bottom {
+    flex-direction: column;
+  }
+}

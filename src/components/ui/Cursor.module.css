@@ -1,0 +1,87 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--azul);
+  mix-blend-mode: normal;
+  transition: transform 0.45s var(--ease-out), background-color 0.3s, opacity 0.3s;
+}
+
+.down .dot {
+  transform: scale(0.6);
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--bone);
+  font-weight: 700;
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.read {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(12, 12, 14, 0.82);
+  color: var(--bone);
+  white-space: nowrap;
+  font-size: 9.5px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s, transform 0.4s var(--ease-out);
+}
+
+.cursor[data-mode="link"] .dot {
+  transform: scale(2.4);
+  background: var(--azul);
+  opacity: 0.35;
+}
+
+.cursor[data-mode="view"] .label,
+.cursor[data-mode="add"] .label {
+  transform: scale(1);
+}
+
+.cursor[data-mode="view"] .dot,
+.cursor[data-mode="add"] .dot,
+.cursor[data-mode="hide"] .dot,
+.cursor[data-mode="lens"] .dot {
+  opacity: 0;
+}
+
+.cursor[data-mode="lens"] .read {
+  opacity: 1;
+  transform: none;
+  left: 92px;
+  top: 92px;
+}
